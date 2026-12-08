@@ -6,7 +6,7 @@
 <title>Test Your Learning - SCA</title>
 
 <style>
-/* Reset & viewport lock so the app fits cleanly inside Genially iframes without scrollbars */
+/* Reset & viewport lock so the app fills 100% of the window/iframe cleanly without scrollbars */
 *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
@@ -18,29 +18,23 @@ html, body {
     width: 100%;
     overflow: hidden;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: #f4f6fb;
+    background: #ffffff;
     color: #1a202c;
     -webkit-font-smoothing: antialiased;
 }
 
 body {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
+    align-items: stretch;
+    justify-content: stretch;
 }
 
-/* Main quiz card sized to fit inside a single viewport */
+/* Main quiz container sized to fill the entire window */
 .container {
     width: 100%;
-    max-width: 820px;
     height: 100%;
-    max-height: 100vh;
     background: #ffffff;
-    padding: 18px 26px 20px;
-    border-radius: 16px;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    padding: 20px 32px 22px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -50,7 +44,7 @@ body {
 /* Top header bar shared across active questions and completion view */
 .top-header {
     flex-shrink: 0;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .header-meta {
@@ -62,7 +56,7 @@ body {
 }
 
 .badge-topic {
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     font-weight: 700;
     color: #2a14b7;
     background: #fef2f2;
@@ -72,7 +66,7 @@ body {
 }
 
 .status-label {
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     font-weight: 600;
     color: #4a5568;
     white-space: nowrap;
@@ -109,30 +103,30 @@ body {
     flex-direction: column;
     justify-content: center;
     min-height: 0;
-    gap: 10px;
+    gap: 12px;
 }
 
 .question {
-    font-size: 1.08rem;
+    font-size: 1.12rem;
     font-weight: 700;
-    line-height: 1.35;
+    line-height: 1.38;
     color: #1a202c;
 }
 
 .options {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 9px;
 }
 
 .option {
-    padding: 10px 14px;
+    padding: 11px 16px;
     border: 1.5px solid #dce4ec;
     border-radius: 10px;
     cursor: pointer;
     background: #ffffff;
-    font-size: 0.94rem;
-    line-height: 1.32;
+    font-size: 0.96rem;
+    line-height: 1.35;
     color: #263445;
     transition: background-color 0.15s ease, border-color 0.15s ease;
 }
@@ -165,10 +159,11 @@ body {
 
 .feedback {
     display: none;
-    padding: 9px 14px;
+    margin-top: 35px;
+    padding: 10px 15px;
     border-radius: 9px;
-    font-size: 0.88rem;
-    line-height: 1.35;
+    font-size: 0.9rem;
+    line-height: 1.38;
 }
 
 .feedback.correct-feedback {
@@ -195,7 +190,7 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    padding-top: 10px;
+    padding-top: 12px;
     border-top: 1px solid #edf2f7;
     flex-shrink: 0;
 }
@@ -203,8 +198,8 @@ body {
 button {
     font-family: inherit;
     border-radius: 10px;
-    padding: 10px 18px;
-    font-size: 0.92rem;
+    padding: 10px 20px;
+    font-size: 0.94rem;
     font-weight: 700;
     cursor: pointer;
     display: inline-flex;
@@ -256,7 +251,7 @@ button:disabled {
     box-shadow: 0 1px 4px rgba(232, 48, 48, 0.25);
 }
 
-/* Completion screen matching image_453ac2.png */
+/* Completion screen */
 .results {
     display: none;
     flex: 1;
@@ -298,7 +293,7 @@ button:disabled {
     font-size: 1.02rem;
     line-height: 1.45;
     color: #4b5563;
-    max-width: 540px;
+    max-width: 600px;
     margin-bottom: 24px;
 }
 
@@ -407,8 +402,7 @@ button:disabled {
 
         <div class="controls">
             <button type="button" class="btn-outline" id="previousBtn" onclick="previousQuestion()">&larr; Previous</button>
-            <button type="button" class="btn-red" id="checkBtn" onclick="checkAnswer()">See Answer</button>
-            <button type="button" class="btn-red" id="nextBtn" onclick="nextQuestion()" style="display:none">Next &rarr;</button>
+            <button type="button" class="btn-red" id="nextBtn" onclick="nextQuestion()">Next &rarr;</button>
         </div>
     </div>
 
@@ -635,12 +629,6 @@ function showQuestion() {
     }
 
     document.getElementById("previousBtn").disabled = currentQuestion === 0;
-    document.getElementById("checkBtn").style.display =
-        checked[currentQuestion] ? "none" : "inline-flex";
-    document.getElementById("checkBtn").disabled =
-        answers[currentQuestion] === null;
-    document.getElementById("nextBtn").style.display =
-        checked[currentQuestion] ? "inline-flex" : "none";
     document.getElementById("nextBtn").innerHTML =
         currentQuestion === questions.length - 1 ? "Finish &rarr;" : "Next &rarr;";
 }
@@ -648,11 +636,6 @@ function showQuestion() {
 function selectOption(index) {
     if (checked[currentQuestion]) return;
     answers[currentQuestion] = index;
-    showQuestion();
-}
-
-function checkAnswer() {
-    if (answers[currentQuestion] === null) return;
     checked[currentQuestion] = true;
     showQuestion();
 }
